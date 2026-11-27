@@ -1,0 +1,27 @@
+export {
+  CANVAS_H,
+  CANVAS_W,
+  SPRING_CAMERA,
+  SPRING_HEAVY,
+  SPRING_POP,
+  SPRING_UI,
+  applyPoseCamera,
+  clamp01,
+  dampedWave,
+  disneyActionCurve,
+  drawParticleWeldOverlay,
+  drawSplitCompareSlider,
+  drawTransitionOverlays,
+  easeInCubic,
+  easeInOutCubic,
+  easeOutCubic,
+  evaluateSceneTransitionPose,
+  lerp,
+  mulberry32,
+  smoothstep,
+  springCurve,
+} from '../../.agents/skills/vibe-knowledge-video/assets/motion_v5_kit';
+export type {
+  SceneCameraPose,
+  TransitionMode,
+} from '../../.agents/skills/vibe-knowledge-video/assets/motion_v5_kit';

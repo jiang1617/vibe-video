@@ -1,0 +1,47 @@
+{
+  "sahara_dust_plume": {
+    "file": "sahara_dust_plume.jpg",
+    "title": "Sahara dust over the Atlantic Ocean.jpg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Sahara_dust_over_the_Atlantic_Ocean.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "credit": "NASA Earth Observatory / Wikimedia Commons",
+    "caption": "NASA 卫星拍摄撒哈拉沙尘跨越大西洋气柱",
+    "width": 1280,
+    "height": 798
+  },
+  "bodele_depression": {
+    "file": "bodele_depression.jpg",
+    "title": "Bodele Depression Dust Storm - NASA Earth Observatory.jpg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Bodele_Depression_Dust_Storm_-_NASA_Earth_Observatory.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "credit": "NASA Earth Observatory / Wikimedia Commons",
+    "caption": "乍得博德莱洼地干涸古湖床沙尘源头实拍",
+    "width": 720,
+    "height": 480
+  },
+  "amazon_rainforest": {
+    "file": "amazon_rainforest.jpg",
+    "title": "Amazonie.jpg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Amazonie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "credit": "Wikimedia Commons (CC / Public Domain)",
+    "caption": "南美洲亚马孙热带雨林航拍冠层",
+    "width": 600,
+    "height": 400
+  },
+  "tassili_rock_art": {
+    "file": "tassili_rock_art.jpg",
+    "title": "Fondazione Passaré V1 097.jpg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Fondazione_Passar%C3%A9_V1_097.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "credit": "Wikimedia Commons",
+    "caption": "阿尔及利亚塔西利高原远古湿地动物岩画",
+    "width": 869,
+    "height": 595
+  },
+  "atlantic_hurricane": {
+    "file": "atlantic_hurricane.jpg",
+    "title": "Hurricane Isabel from ISS.jpg",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Hurricane_Isabel_from_ISS.jpg/1920px-Hurricane_Isabel_from_ISS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "NASA / ISS Crew / Wikimedia Commons",
+    "caption": "国际空间站拍摄大西洋超级飓风眼",
+    "width": 1280,
+    "height": 847
+  }
+}

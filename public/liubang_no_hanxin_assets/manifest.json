@@ -1,0 +1,85 @@
+[
+  {
+    "key": "liubang_portrait",
+    "file": "liubang_portrait.jpg",
+    "title": "File:Liu Bang (Emperor Gaozu of Han).png",
+    "width": 969,
+    "height": 1280,
+    "license": "Verified Local Reuse (Wikimedia Commons)",
+    "credit": "Wikimedia Commons · 南薰殿传世汉高祖刘邦帝王像（公有领域）",
+    "caption": "汉王刘邦传世御容古画"
+  },
+  {
+    "key": "hanxin_portrait",
+    "file": "hanxin_portrait.jpg",
+    "title": "File:明人画韩信像轴.png",
+    "width": 654,
+    "height": 1280,
+    "license": "Verified Local Reuse (Wikimedia Commons)",
+    "credit": "Wikimedia Commons · 明人绘《韩信像轴》（公有领域）",
+    "caption": "兵仙·淮阴侯韩信传世立轴古画"
+  },
+  {
+    "key": "xiangyu_portrait",
+    "file": "xiangyu_portrait.jpg",
+    "title": "File:Xiang Yu.jpg",
+    "width": 436,
+    "height": 632,
+    "license": "Verified Local Reuse (Wikimedia Commons)",
+    "credit": "Wikimedia Commons · 清上官周《晚笑堂竹庄画传》项羽像（公有领域）",
+    "caption": "西楚霸王项羽传世古线描画"
+  },
+  {
+    "key": "han_battle_relief",
+    "file": "han_battle_relief.jpg",
+    "title": "File:Stone bas-relief, Eastern Han dynasty, 1st-2nd century, Tokyo National Museum.JPG",
+    "width": 1223,
+    "height": 1280,
+    "license": "Verified Local Reuse (Wikimedia Commons)",
+    "credit": "Wikimedia Commons · 东汉车骑征战画像石刻博物馆藏品",
+    "caption": "两汉车骑大战古画像石浮雕"
+  },
+  {
+    "key": "qinling_pass",
+    "file": "qinling_pass.jpg",
+    "title": "Qinling Pass Historic Landscape",
+    "width": 1280,
+    "height": 960,
+    "license": "Verified Local Reuse (Wikimedia Commons)",
+    "credit": "Wikimedia Commons · 秦岭巴蜀雄关天险古道风貌",
+    "caption": "汉中北出关中秦岭栈道天险"
+  },
+  {
+    "key": "xiaohe_meiping",
+    "file": "xiaohe_meiping.jpg",
+    "title": "File:Xiao He meiping.jpg",
+    "width": 958,
+    "height": 1280,
+    "license": "CC BY-SA 3.0",
+    "credit": "Wikimedia Commons · 元青花《萧何月下追韩信图》梅瓶（南京市博物馆藏）",
+    "caption": "国士无双：月下急追韩信的名瓷实物重宝",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Xiao_He_meiping.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "key": "xiaohe_portrait",
+    "file": "xiaohe_portrait.jpg",
+    "title": "File:Xiao he.jpg",
+    "width": 682,
+    "height": 1101,
+    "license": "Public domain",
+    "credit": "Wikimedia Commons · 明《三才图会》开国名相萧何像（公有领域）",
+    "caption": "镇国家、不绝粮道：相国萧何古刻像",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Xiao_he.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "key": "zhangliang_portrait",
+    "file": "zhangliang_portrait.jpg",
+    "title": "File:Zhang Liang.jpg",
+    "width": 1159,
+    "height": 1280,
+    "license": "Public domain",
+    "credit": "Wikimedia Commons · 传世留侯张良古画像（公有领域）",
+    "caption": "运筹帷幄之中、决胜千里之外：谋圣张良像",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Zhang_Liang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  }
+]

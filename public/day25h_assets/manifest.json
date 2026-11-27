@@ -1,0 +1,42 @@
+[
+  {
+    "file": "apollo17_earth.jpg",
+    "title": "NASA Apollo 17 Blue Marble Earth (AS17-148-22727)",
+    "license": "Public domain",
+    "width": 1024,
+    "height": 1024,
+    "sourceUrl": "local://public/earth_assets/apollo17_earth.jpg"
+  },
+  {
+    "file": "moon_full.jpg",
+    "title": "NASA LRO Full Moon Mosaic",
+    "license": "Public domain",
+    "width": 900,
+    "height": 900,
+    "sourceUrl": "local://public/three_moons_assets/moon_full.jpg"
+  },
+  {
+    "file": "iss_earth_limb.jpg",
+    "title": "File:ISS-59 Waxing Crescent Moon just above Earth's limb (2).jpg",
+    "license": "Public domain",
+    "width": 1280,
+    "height": 853,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:ISS-59_Waxing_Crescent_Moon_just_above_Earth%27s_limb_(2).jpg"
+  },
+  {
+    "file": "goes_satellite.jpg",
+    "title": "File:GOES-R in orbit.jpg",
+    "license": "Public domain",
+    "width": 1280,
+    "height": 896,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spac0559_-_Flickr_-_NOAA_Photo_Library.jpg"
+  },
+  {
+    "file": "nist_atomic_clock.jpg",
+    "title": "File:Nist-f1.jpg",
+    "license": "Public domain",
+    "width": 382,
+    "height": 550,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nist-f1.jpg"
+  }
+]

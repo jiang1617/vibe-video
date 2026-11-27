@@ -1,0 +1,67 @@
+[
+  {
+    "key": "atomic_clock",
+    "file": "atomic_clock.jpg",
+    "title": "NIST Strontium Atomic Clock Experiment",
+    "width": 382,
+    "height": 550,
+    "license": "Public Domain (Local Verified Reuse)",
+    "credit": "NIST / Wikimedia Commons · 锶光晶格原子钟精密实验实拍",
+    "caption": "量子层面精准操控电子能级的实验室原型"
+  },
+  {
+    "key": "boltzmann_tomb",
+    "file": "boltzmann_tomb.jpg",
+    "title": "File:Zentralfriedhof Vienna - Boltzmann.JPG",
+    "width": 960,
+    "height": 1280,
+    "license": "CC BY-SA 3.0",
+    "credit": "Wikimedia Commons · 维也纳中央公墓玻尔兹曼墓碑（刻有 S = k·log W）",
+    "caption": "刻在石碑上的时间方向密码：S = k ln W",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/63/Zentralfriedhof_Vienna_-_Boltzmann.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "key": "watch_movement",
+    "file": "watch_movement.jpg",
+    "title": "File:Asian 6497 macro (3389999521).jpg",
+    "width": 853,
+    "height": 1280,
+    "license": "CC BY-SA 2.0",
+    "credit": "Wikimedia Commons · 古董机械怀表精密齿轮擒纵机芯",
+    "caption": "物理方程允许指针倒转，热力学却钉死了单行方向",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Asian_6497_macro_%283389999521%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "key": "sdo_sun",
+    "file": "sdo_sun.jpg",
+    "title": "File:The Sun by the Atmospheric Imaging Assembly of NASA's Solar Dynamics Observatory - 20100819.jpg",
+    "width": 1280,
+    "height": 1222,
+    "license": "Public domain",
+    "credit": "NASA / SDO (Public Domain) · 太阳动力学天文台极紫外实拍",
+    "caption": "太阳光子单向辐射地球，若倒流则不再落入双眼",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "key": "hubble_deep_field",
+    "file": "hubble_deep_field.jpg",
+    "title": "File:The Hubble eXtreme Deep Field.jpg",
+    "width": 1280,
+    "height": 1117,
+    "license": "Public domain",
+    "credit": "NASA / ESA Hubble (Public Domain) · 哈勃极深空星系宇宙实拍",
+    "caption": "宇宙仍在膨胀且持续增熵，霍金也收回大坍缩倒流猜测",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cc/The_Hubble_eXtreme_Deep_Field.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "key": "boltzmann_portrait",
+    "file": "boltzmann_portrait.jpg",
+    "title": "File:Boltzmann2.jpg",
+    "width": 1020,
+    "height": 1280,
+    "license": "Public domain",
+    "credit": "Wikimedia Commons · 路德维希·玻尔兹曼（1844–1906）历史肖像（公有领域）",
+    "caption": "用统计概率揭示宏观时间不可逆的物理巨匠",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Boltzmann2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  }
+]

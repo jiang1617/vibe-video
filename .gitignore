@@ -1,0 +1,33 @@
+# Dependencies & TypeScript caches
+node_modules/
+*.tsbuildinfo
+dist/
+build/
+
+# Rendered MP4 videos, still previews & temporary Remotion bundles
+out/
+*.mp4
+*.mov
+*.mkv
+
+# Large synthesized WAV tracks & TTS chunk caches
+# Audio mixes can be regenerated locally with scripts/build_*.py
+.cache/
+public/*.wav
+public/audio/*.wav
+public/guoman_demo/*.wav
+
+# Unrelated hardware firmware experiments & machine-specific shortcuts
+esp32s3-camera-test/
+colab/*.url
+
+# Secrets, local environment files & OS/Python artifacts
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+*.log
+tmp/
+.DS_Store
+Thumbs.db

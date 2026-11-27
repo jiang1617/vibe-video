@@ -1,0 +1,531 @@
+#!/usr/bin/env python3
+"""
+build_tibet_audio.py — 为《假如青藏高原变成了平原》生成 Edge Neural TTS 配音（85Hz 高通 + 2.8kHz 临场清晰度）、
+We Never BGM 自动侧链闪避与片尾微抬、以及立体声朝向电影 SFX 混合音轨与零漂移 timeline.ts。
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SKILL_SCRIPTS = ROOT / ".agents" / "skills" / "vibe-knowledge-video" / "scripts"
+sys.path.insert(0, str(SKILL_SCRIPTS))
+
+from tts_narrate_mix import NarrationCue, mix_narrated_project  # noqa: E402
+
+
+ACTS = [
+    {
+        "act": 1,
+        "label": "第一幕 · 世界屋脊塌陷",
+        "subLabel": "ACT 01 · FLATTENING THE ROOF OF THE WORLD",
+    },
+    {
+        "act": 2,
+        "label": "第二幕 · 江南差点变撒哈拉",
+        "subLabel": "ACT 02 · 30°N MONSOON & DESERT BELT",
+    },
+    {
+        "act": 3,
+        "label": "第三幕 · 西风洗牌与寒潮南下",
+        "subLabel": "ACT 03 · WESTERLIES & SIBERIAN BLAST",
+    },
+    {
+        "act": 4,
+        "label": "第四幕 · 亚洲水塔熄火",
+        "subLabel": "ACT 04 · COLLAPSE OF ASIAN WATER TOWER",
+    },
+    {
+        "act": 5,
+        "label": "第五幕 · 人口与地缘重绘",
+        "subLabel": "ACT 05 · CORRIDORS, CRADLES & FRONTIERS",
+    },
+    {
+        "act": 6,
+        "label": "第六幕 · 最温柔的高原盾牌",
+        "subLabel": "ACT 06 · EARTH'S ALPINE SHIELD",
+    },
+]
+
+
+CUES: list[NarrationCue] = [
+    # ===================== ACT 1: HOOK -> TITLE CARD -> 30°N ELEVATION COLLAPSE =====================
+    NarrationCue(
+        id="c01_hook1",
+        act=1,
+        zh="想象今天按下地质清空键，",
+        tts_text="想象今天按下地质清空键，",
+        en="Imagine hitting a geological reset switch today,",
+        highlight="地质清空键",
+        annotation="青藏高原 · 250 万平方公里 · 平均海拔 4,500 米",
+        pre_gap_sec=0.0,
+        post_hold_sec=0.18,
+        sfx=[
+            {"kind": "sub_drop", "duration": 1.2, "intensity": 0.72, "offsetSec": 0.06},
+            {"kind": "clock_tick", "duration": 1.4, "intensity": 0.45, "offsetSec": 0.45},
+        ],
+    ),
+    NarrationCue(
+        id="c02_hook2",
+        act=1,
+        zh="把两百五十万平方公里的青藏高原彻底抹平。",
+        tts_text="把两百五十万平方公里的青藏高原彻底抹平。",
+        en="flattening all 2.5 million sq km of the Tibetan Plateau to sea level.",
+        highlight="彻底抹平",
+        pre_gap_sec=0.18,
+        post_hold_sec=0.30,
+        sfx=[{"kind": "plateau_collapse", "duration": 2.4, "intensity": 0.85, "offsetSec": 0.35}],
+    ),
+    NarrationCue(
+        id="c03_hook3",
+        act=1,
+        zh="你以为中国只是多出了一块大平原？",
+        tts_text="你以为中国只是多出了一块大平原？",
+        en="Think China simply gains a vast flat western frontier?",
+        highlight="大平原",
+        pre_gap_sec=0.22,
+        post_hold_sec=0.20,
+    ),
+    NarrationCue(
+        id="c04_hook4",
+        act=1,
+        zh="失去这堵四千米高墙，半个亚洲将面目全非！",
+        tts_text="失去这堵四千米高墙，半个亚洲将面目全非！",
+        en="Remove this four-kilometer wall, and half of Asia transforms beyond recognition!",
+        highlight="面目全非",
+        annotation="地球物理模拟沙盘 · 抹平世界屋脊的链式剧变",
+        pre_gap_sec=0.20,
+        post_hold_sec=0.58,
+        sfx=[
+            {"kind": "riser_impact", "duration": 2.1, "intensity": 0.86, "offsetSec": 1.40},
+            {"kind": "shimmer", "duration": 4.2, "intensity": 0.58, "anchor": "end", "offsetSec": 1.15},
+        ],
+    ),
+    # >>> 在 c05 前插入 6.2 秒干净深邃 NASA 喜马拉雅电影片名卡音乐留白
+    NarrationCue(
+        id="c05_slab1",
+        act=1,
+        zh="先从最直观的北纬三十度断面看起：",
+        tts_text="先从最直观的北纬三十度断面看起：",
+        en="Start with a topographic slice along 30° North latitude:",
+        highlight="三十度断面",
+        annotation="北纬 30° 地形剖面：印度恒河平原 → 青藏 → 长江流域",
+        pre_gap_sec=0.35,
+        post_hold_sec=0.20,
+        sfx=[{"kind": "data_ping", "duration": 0.6, "intensity": 0.45, "offsetSec": 0.2}],
+    ),
+    NarrationCue(
+        id="c06_slab2",
+        act=1,
+        zh="真实地球上，印度板块把地壳顶起四千五百米，",
+        tts_text="真实地球上，印度板块把地壳顶起四千五百米，",
+        en="On real Earth, the Indian collision heaved crust 4,500 meters into the sky,",
+        highlight="四千五百米",
+        pre_gap_sec=0.18,
+        post_hold_sec=0.22,
+        sfx=[{"kind": "tectonic_rumble", "duration": 2.1, "intensity": 0.65, "offsetSec": 0.35}],
+    ),
+    NarrationCue(
+        id="c07_slab3",
+        act=1,
+        zh="这堵石墙不仅是高度，更是亚洲气候的总开关。",
+        tts_text="这堵石墙不仅是高度，更是亚洲气候的总开关。",
+        en="creating not merely altitude, but Asia's master atmospheric engine.",
+        highlight="总开关",
+        pre_gap_sec=0.22,
+        post_hold_sec=0.40,
+        sfx=[{"kind": "whoosh", "duration": 0.9, "intensity": 0.62, "anchor": "end", "offsetSec": 0.22}],
+    ),
+
+    # ===================== ACT 2: THERMAL PUMP & 30°N SAHARA VS JIANGNAN =====================
+    NarrationCue(
+        id="c08_pump1",
+        act=2,
+        zh="青藏在夏天，其实是悬在半空的巨型热泵：",
+        tts_text="青藏在夏天，其实是悬在半空的巨型热泵：",
+        en="In summer, Tibet acts as an elevated furnace suspended in mid-air:",
+        highlight="巨型热泵",
+        annotation="海拔 4.5 km 夏季热泵效应 + 西风急流双支分流",
+        pre_gap_sec=0.60,
+        post_hold_sec=0.22,
+        sfx=[
+            {
+                "kind": "monsoon_gush",
+                "duration": 2.6,
+                "intensity": 0.62,
+                "pan": -0.5,
+                "panEnd": 0.55,
+                "offsetSec": 0.65,
+            }
+        ],
+    ),
+    NarrationCue(
+        id="c09_pump2",
+        act=2,
+        zh="炽热岩面加热高空，把海洋水汽抽进中国东部。",
+        tts_text="炽热岩面加热高空，把海洋水汽抽进中国东部。",
+        en="its sun-baked plateau pulls moist ocean monsoons deep across eastern China.",
+        highlight="抽进中国东部",
+        pre_gap_sec=0.20,
+        post_hold_sec=0.25,
+    ),
+    NarrationCue(
+        id="c10_30n1",
+        act=2,
+        zh="打开地球地图看一眼同一条北纬三十度：",
+        tts_text="打开地球地图看一眼同一条北纬三十度：",
+        en="Now trace the exact same 30° North latitude around the globe:",
+        highlight="北纬三十度",
+        pre_gap_sec=0.26,
+        post_hold_sec=0.20,
+        sfx=[{"kind": "data_ping", "duration": 0.6, "intensity": 0.50, "offsetSec": 0.15}],
+    ),
+    NarrationCue(
+        id="c11_30n2",
+        act=2,
+        zh="同纬度的开罗和利雅得，全被晒成漫漫黄沙；",
+        tts_text="同纬度的开罗和利雅得，全被晒成漫漫黄沙；",
+        en="at this band sit Cairo and Riyadh—baked bare under endless subtropical sand;",
+        highlight="漫漫黄沙",
+        pre_gap_sec=0.18,
+        post_hold_sec=0.22,
+        sfx=[
+            {
+                "kind": "sandstorm_sweep",
+                "duration": 2.3,
+                "intensity": 0.66,
+                "pan": -0.75,
+                "panEnd": 0.65,
+                "offsetSec": 0.35,
+            }
+        ],
+    ),
+    NarrationCue(
+        id="c12_30n3",
+        act=2,
+        zh="唯独水网密布的江南成了奇迹例外！",
+        tts_text="唯独水网密布的江南成了奇迹例外！",
+        en="making emerald Jiangnan the planet's great subtropical exception.",
+        highlight="江南",
+        pre_gap_sec=0.20,
+        post_hold_sec=0.26,
+        sfx=[{"kind": "arrival_chime", "duration": 0.9, "intensity": 0.54, "offsetSec": 0.35}],
+    ),
+    NarrationCue(
+        id="c13_30n4",
+        act=2,
+        zh="一旦抹平青藏，东亚夏季风塌缩、副高锁死，",
+        tts_text="一旦抹平青藏，东亚夏季风塌缩、副高锁死，",
+        en="Flatten Tibet, and the East Asian monsoon stalls beneath a locked high,",
+        highlight="副高锁死",
+        annotation="同构图对比 · 失去热泵后长江流域退回副热带高压控制",
+        pre_gap_sec=0.24,
+        post_hold_sec=0.20,
+        sfx=[{"kind": "sub_drop", "duration": 1.3, "intensity": 0.78, "offsetSec": 0.32}],
+    ),
+    NarrationCue(
+        id="c14_30n5",
+        act=2,
+        zh="烟雨江南与鱼米之乡，会直接退化成戈壁旱漠！",
+        tts_text="烟雨江南与鱼米之乡，会直接退化成戈壁旱漠！",
+        en="turning misty rice basins back toward arid steppe and desert.",
+        highlight="退化成戈壁旱漠",
+        pre_gap_sec=0.18,
+        post_hold_sec=0.45,
+        sfx=[
+            {
+                "kind": "whip_whoosh",
+                "duration": 0.44,
+                "intensity": 0.75,
+                "pan": 0.7,
+                "panEnd": -0.8,
+                "anchor": "end",
+                "offsetSec": 0.25,
+            }
+        ],
+    ),
+
+    # ===================== ACT 3: NORTHWEST SHIFTS & ARCTIC BLAST OVER INDIA =====================
+    NarrationCue(
+        id="c15_north1",
+        act=3,
+        zh="可青藏变平原，雨水难道全没了？并不全是！",
+        tts_text="可青藏变平原，雨水难道全没了？并不全是！",
+        en="Yet does every corner lose moisture when the plateau vanishes? Not all.",
+        highlight="并不全是",
+        pre_gap_sec=0.55,
+        post_hold_sec=0.22,
+        sfx=[{"kind": "data_ping", "duration": 0.6, "intensity": 0.48, "offsetSec": 0.2}],
+    ),
+    NarrationCue(
+        id="c16_west1",
+        act=3,
+        zh="没了山系阻拦，西风湿气长驱直入塔里木，",
+        tts_text="没了山系阻拦，西风湿气长驱直入塔里木，",
+        en="Without giant peaks in the way, mid-latitude westerlies glide into the Tarim Basin,",
+        highlight="长驱直入",
+        annotation="大西洋西风槽水汽东扩 · 中国干湿格局东西洗牌",
+        pre_gap_sec=0.20,
+        post_hold_sec=0.20,
+        sfx=[
+            {
+                "kind": "monsoon_gush",
+                "duration": 2.2,
+                "intensity": 0.56,
+                "pan": -0.85,
+                "panEnd": 0.15,
+                "offsetSec": 0.35,
+            }
+        ],
+    ),
+    NarrationCue(
+        id="c17_west2",
+        act=3,
+        zh="大西北反倒能迎来比今天更多的草甸降水。",
+        tts_text="大西北反倒能迎来比今天更多的草甸降水。",
+        en="yielding slightly wetter seasonal steppe across parts of Northwest China.",
+        highlight="更多的草甸降水",
+        pre_gap_sec=0.18,
+        post_hold_sec=0.26,
+        sfx=[{"kind": "arrival_chime", "duration": 0.9, "intensity": 0.48, "offsetSec": 0.45}],
+    ),
+    NarrationCue(
+        id="c18_india1",
+        act=3,
+        zh="可紧邻南麓的印度恒河平原，要挨一记冷拳：",
+        tts_text="可紧邻南麓的印度恒河平原，要挨一记冷拳：",
+        en="Just to the south, however, northern India takes an icy blow:",
+        highlight="印度恒河平原",
+        annotation="失去喜马拉雅 8,000 米挡风墙 · 冬季寒流无阻南下",
+        pre_gap_sec=0.25,
+        post_hold_sec=0.20,
+        sfx=[
+            {
+                "kind": "arctic_blizzard",
+                "duration": 2.5,
+                "intensity": 0.68,
+                "pan": 0.0,
+                "offsetSec": 0.55,
+            }
+        ],
+    ),
+    NarrationCue(
+        id="c19_india2",
+        act=3,
+        zh="没了八千米挡风墙，西伯利亚寒流直扑印度，",
+        tts_text="没了八千米挡风墙，西伯利亚寒流直扑印度，",
+        en="stripped of its Himalayan shield, freezing Siberian blasts pour straight south,",
+        highlight="西伯利亚寒流",
+        pre_gap_sec=0.18,
+        post_hold_sec=0.20,
+    ),
+    NarrationCue(
+        id="c20_india3",
+        act=3,
+        zh="连新德里都要结霜，印度季风也随之萎缩。",
+        tts_text="连新德里都要结霜，印度季风也随之萎缩。",
+        en="bringing winter frost to Delhi while South Asian monsoons falter.",
+        highlight="萎缩",
+        pre_gap_sec=0.20,
+        post_hold_sec=0.45,
+        sfx=[{"kind": "shimmer", "duration": 1.6, "intensity": 0.50, "anchor": "end", "offsetSec": 0.2}],
+    ),
+
+    # ===================== ACT 4: ASIAN WATER TOWER COLLAPSE =====================
+    NarrationCue(
+        id="c21_tower1",
+        act=4,
+        zh="气候洗牌只是前菜，更致命的是亚洲水塔！",
+        tts_text="气候洗牌只是前菜，更致命的是亚洲水塔！",
+        en="Climate redrawing is only the prelude—next fails the Asian Water Tower.",
+        highlight="亚洲水塔",
+        annotation="青藏高原冰川群 · 孕育亚洲十余条生命大河",
+        pre_gap_sec=0.60,
+        post_hold_sec=0.22,
+        sfx=[{"kind": "arrival_chime", "duration": 1.0, "intensity": 0.55, "offsetSec": 0.25}],
+    ),
+    NarrationCue(
+        id="c22_tower2",
+        act=4,
+        zh="四千五百米冰川、冻土与高寒湖泊全部归零，",
+        tts_text="四千五百米冰川、冻土与高寒湖泊全部归零，",
+        en="As elevation drops to sea level, glaciers, permafrost, and alpine lakes vanish,",
+        highlight="全部归零",
+        pre_gap_sec=0.20,
+        post_hold_sec=0.22,
+        sfx=[{"kind": "river_dryup", "duration": 2.6, "intensity": 0.72, "offsetSec": 0.35}],
+    ),
+    NarrationCue(
+        id="c23_tower3",
+        act=4,
+        zh="长江黄河、澜沧江与恒河同时失去冰川补给。",
+        tts_text="长江黄河、澜沧江与恒河同时失去冰川补给。",
+        en="cutting headwaters for the Yangtze, Yellow, Mekong, and Ganges at once.",
+        highlight="失去冰川补给",
+        pre_gap_sec=0.18,
+        post_hold_sec=0.22,
+    ),
+    NarrationCue(
+        id="c24_tower4",
+        act=4,
+        zh="季风雨带又熄火，下游近二十亿人命运改写：",
+        tts_text="季风雨带又熄火，下游近二十亿人命运改写：",
+        en="Without glacier melt or monsoon rain, two billion downstream lives face drought:",
+        highlight="近二十亿人",
+        annotation="水文监测：旱季河床干涸 · 大河萎缩成内流季节河",
+        pre_gap_sec=0.22,
+        post_hold_sec=0.22,
+        sfx=[{"kind": "sub_drop", "duration": 1.2, "intensity": 0.74, "offsetSec": 0.4}],
+    ),
+    NarrationCue(
+        id="c25_tower5",
+        act=4,
+        zh="大河萎缩为内流季节河，平原失去耕作底座。",
+        tts_text="大河萎缩为内流季节河，平原失去耕作底座。",
+        en="mighty rivers shrink into seasonal streams across parched floodplains.",
+        highlight="内流季节河",
+        pre_gap_sec=0.18,
+        post_hold_sec=0.50,
+        sfx=[{"kind": "riser_impact", "duration": 1.65, "intensity": 0.80, "anchor": "end", "offsetSec": 0.26}],
+    ),
+
+    # ===================== ACT 5: TRANSPORT MIRAGE VS CIVILIZATION CRADLE & GEOPOLITICS =====================
+    NarrationCue(
+        id="c26_geo1",
+        act=5,
+        zh="或许有人想：没了高原反应，直通拉萨多爽？",
+        tts_text="或许有人想：没了高原反应，直通拉萨多爽？",
+        en="Surely flat land brings perks—zero hypoxia and high-speed rails straight west?",
+        highlight="直通拉萨",
+        annotation="高铁工程极简 vs 农业承载力与天堑归零代价",
+        pre_gap_sec=0.55,
+        post_hold_sec=0.20,
+        sfx=[
+            {
+                "kind": "rail_pass",
+                "duration": 1.85,
+                "intensity": 0.65,
+                "pan": -0.8,
+                "panEnd": 0.8,
+                "offsetSec": 0.45,
+            }
+        ],
+    ),
+    NarrationCue(
+        id="c27_geo2",
+        act=5,
+        zh="工程上的确再无天险，铁路能一路坦途进中亚；",
+        tts_text="工程上的确再无天险，铁路能一路坦途进中亚；",
+        en="Indeed, steep passes disappear and railways cross Tibet toward Central Asia;",
+        highlight="一路坦途",
+        pre_gap_sec=0.20,
+        post_hold_sec=0.24,
+    ),
+    NarrationCue(
+        id="c28_geo3",
+        act=5,
+        zh="但代价是华夏文明的双大河摇篮早就提前蒸发！",
+        tts_text="但代价是华夏文明的双大河摇篮早就提前蒸发！",
+        en="yet the price is tragic: China's Yellow and Yangtze river cradles evaporate!",
+        highlight="提前蒸发",
+        pre_gap_sec=0.24,
+        post_hold_sec=0.22,
+        sfx=[{"kind": "sub_drop", "duration": 1.1, "intensity": 0.72, "offsetSec": 0.25}],
+    ),
+    NarrationCue(
+        id="c29_geo4",
+        act=5,
+        zh="胡焕庸线彻底重构，东亚人口中心被迫大迁徙。",
+        tts_text="胡焕庸线彻底重构，东亚人口中心被迫大迁徙。",
+        en="East Asia's population map fractures as eastern grain belts wither away.",
+        highlight="胡焕庸线",
+        annotation="人口边界改写 × 失去八千米雪山天然屏障",
+        pre_gap_sec=0.20,
+        post_hold_sec=0.20,
+        sfx=[{"kind": "data_ping", "duration": 0.6, "intensity": 0.50, "offsetSec": 0.35}],
+    ),
+    NarrationCue(
+        id="c30_geo5",
+        act=5,
+        zh="中印边界同时丧失天堑，地缘格局全面改写！",
+        tts_text="中印边界同时丧失天堑，地缘格局全面改写！",
+        en="With the Himalayan barrier gone, geopolitics turns into an open plain frontier.",
+        highlight="丧失天堑",
+        pre_gap_sec=0.20,
+        post_hold_sec=0.50,
+    ),
+
+    # ===================== ACT 6: PULLBACK-COOL OUTRO — EARTH'S ALPINE SHIELD =====================
+    NarrationCue(
+        id="c31_end1",
+        act=6,
+        zh="所幸今天，这片被视为高寒缺氧的世界屋脊，",
+        tts_text="所幸今天，这片被视为高寒缺氧的世界屋脊，",
+        en="Thankfully today, this high, thin-aired Roof of the World we find unforgiving,",
+        highlight="世界屋脊",
+        annotation="四千米严寒海拔 · 换取亿万人的湿润家园",
+        pre_gap_sec=0.65,
+        post_hold_sec=0.20,
+        sfx=[{"kind": "shimmer", "duration": 3.8, "intensity": 0.56, "offsetSec": 0.1}],
+    ),
+    NarrationCue(
+        id="c32_end2",
+        act=6,
+        zh="正用自身的严寒荒凉，替亿万人挡住沙漠宿命。",
+        tts_text="正用自身的严寒荒凉，替亿万人挡住沙漠宿命。",
+        en="carries frost and solitude on high so billions below avoid desert skies.",
+        highlight="挡住沙漠宿命",
+        pre_gap_sec=0.20,
+        post_hold_sec=0.22,
+    ),
+    NarrationCue(
+        id="c33_end3",
+        act=6,
+        zh="每一场江南春雨，都先在雪山顶上写好了答案。",
+        tts_text="每一场江南春雨，都先在雪山顶上写好了答案。",
+        en="Every gentle spring rain in Jiangnan begins far up on snow-crowned ridges.",
+        highlight="写好了答案",
+        pre_gap_sec=0.22,
+        post_hold_sec=0.25,
+        sfx=[{"kind": "arrival_chime", "duration": 1.1, "intensity": 0.52, "offsetSec": 0.5}],
+    ),
+    NarrationCue(
+        id="c34_outro",
+        act=6,
+        zh="这才是地球最慷慨也最冷峻的馈赠。",
+        tts_text="这才是地球最慷慨也最冷峻的馈赠。",
+        en="That is Earth's sternest, yet kindest gift.",
+        highlight="最慷慨也最冷峻的馈赠",
+        pre_gap_sec=0.25,
+        post_hold_sec=0.40,
+        sfx=[{"kind": "shimmer", "duration": 4.6, "intensity": 0.62, "offsetSec": 0.55}],
+    ),
+]
+
+
+def main() -> None:
+    mix_narrated_project(
+        cues=CUES,
+        acts=ACTS,
+        out_wav=ROOT / "public" / "tibet_audio.wav",
+        out_ts=ROOT / "src" / "tibet_plain" / "timeline.ts",
+        cache_dir=ROOT / "out" / "tibet_tts_cache",
+        voice="zh-CN-YunjianNeural",
+        rate="+4%",
+        pitch="+0Hz",
+        outro_hold_sec=4.8,
+        initial_silence_sec=0.45,
+        ts_prefix="TP",
+        fps=30,
+        width=1920,
+        height=1080,
+        title_card_gap_cue_id="c05_slab1",
+        title_card_duration_sec=6.2,
+        seed=884801,
+    )
+
+
+if __name__ == "__main__":
+    main()

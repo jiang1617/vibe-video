@@ -1,0 +1,47 @@
+{
+  "qinling_taibai": {
+    "file": "qinling_taibai.jpg",
+    "title": "Hua Shan.jpg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Hua_Shan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "credit": "Wikimedia Commons (CC BY-SA)",
+    "caption": "秦岭山系雄奇峰脊与云海高耸风貌实拍",
+    "width": 853,
+    "height": 1280
+  },
+  "chengdu_basin": {
+    "file": "chengdu_basin.jpg",
+    "title": "Dujiangyan Irrigation System.jpg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Dujiangyan_Irrigation_System.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "credit": "Wikimedia Commons (CC / Public Domain)",
+    "caption": "秦岭南侧暖湿天府沃野实拍风貌",
+    "width": 1280,
+    "height": 823
+  },
+  "hanjiang_danjiangkou": {
+    "file": "hanjiang_danjiangkou.jpg",
+    "title": "ISS039-E-18971 - View of China.jpg",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/ISS039-E-18971_-_View_of_China.jpg/1920px-ISS039-E-18971_-_View_of_China.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "Wikimedia Commons (CC / Public Domain)",
+    "caption": "汉江水系与长江流域碧波群山实拍风貌",
+    "width": 1280,
+    "height": 852
+  },
+  "qinling_panda": {
+    "file": "qinling_panda.jpg",
+    "title": "Grosser Panda.JPG",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Grosser_Panda.JPG/1920px-Grosser_Panda.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "Wikimedia Commons (CC BY-SA)",
+    "caption": "第四纪冰期避难所代表 · 野生大熊猫竹林栖息",
+    "width": 1280,
+    "height": 853
+  },
+  "crested_ibis": {
+    "file": "crested_ibis.jpg",
+    "title": "Nipponia nippon.jpg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Nipponia_nippon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "credit": "Wikimedia Commons (CC BY)",
+    "caption": "东方宝石 · 朱鹮（1981年洋县仅余7只奇迹复苏）",
+    "width": 780,
+    "height": 1100
+  }
+}

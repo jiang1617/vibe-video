@@ -1,0 +1,68 @@
+[
+  {
+    "key": "xiangyu_portrait",
+    "filename": "xiangyu_portrait.jpg",
+    "title": "File:Xiang Yu.jpg",
+    "license": "Public domain",
+    "credit": "Wikimedia Commons · 清上官周《晚笑堂竹庄画传》项羽像（公有领域）",
+    "caption": "西楚霸王项羽传世线描古画像",
+    "width": 436,
+    "height": 632,
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/44/Xiang_Yu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "key": "liubang_portrait",
+    "filename": "liubang_portrait.jpg",
+    "title": "File:Liu Bang (Emperor Gaozu of Han).png",
+    "license": "Public domain",
+    "credit": "Wikimedia Commons · 传世汉高祖刘邦帝王像（公有领域）",
+    "caption": "大汉开国皇帝刘邦传世御容像",
+    "width": 969,
+    "height": 1280,
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Liu_Bang_%28Emperor_Gaozu_of_Han%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "key": "hanxin_portrait",
+    "filename": "hanxin_portrait.jpg",
+    "title": "File:明人画韩信像轴.png",
+    "license": "Public domain",
+    "credit": "Wikimedia Commons · 明人绘《韩信像轴》（公有领域）",
+    "caption": "大汉齐王·淮阴侯韩信传世立轴古画",
+    "width": 654,
+    "height": 1280,
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d5/%E6%98%8E%E4%BA%BA%E7%94%BB%E9%9F%A9%E4%BF%A1%E5%83%8F%E8%BD%B4.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "key": "han_battle_relief",
+    "filename": "han_battle_relief.jpg",
+    "title": "File:Stone bas-relief, Eastern Han dynasty, 1st-2nd century, Tokyo National Museum.JPG",
+    "license": "CC0",
+    "credit": "Wikimedia Commons · 东汉车马战阵画像石博物馆藏品",
+    "caption": "汉代车骑征战画像石刻实拍",
+    "width": 1223,
+    "height": 1280,
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/69/Stone_bas-relief%2C_Eastern_Han_dynasty%2C_1st-2nd_century%2C_Tokyo_National_Museum.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "key": "yangtze_river",
+    "filename": "yangtze_river.jpg",
+    "title": "File:201908 Wu River in Qingxi.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Wikimedia Commons · 万里大江烟波天堑实景（公有领域/CC）",
+    "caption": "浩渺大江天堑：无水师则南北天然分隔",
+    "width": 1280,
+    "height": 960,
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a4/201908_Wu_River_in_Qingxi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "key": "chu_fortress",
+    "filename": "chu_fortress.jpg",
+    "title": "File:20240906 Site of the Fortresses of Liu Bang and Xiang Yu 03.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Wikimedia Commons · 楚汉广武旧垒遗址“汉霸二王城”碑",
+    "caption": "楚汉广武鸿沟故垒遗迹，千年烽烟犹在",
+    "width": 1280,
+    "height": 853,
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/66/20240906_Site_of_the_Fortresses_of_Liu_Bang_and_Xiang_Yu_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  }
+]

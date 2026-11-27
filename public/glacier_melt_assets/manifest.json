@@ -1,0 +1,47 @@
+{
+  "antarctica_ice_sheet": {
+    "file": "antarctica_ice_sheet.jpg",
+    "title": "Ross Ice Shelf 1997.jpg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Ross_Ice_Shelf_1997.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "credit": "NASA / Operation IceBridge / Wikimedia Commons",
+    "caption": "南极巨厚大陆冰盖与冰架航拍实景",
+    "width": 1280,
+    "height": 829
+  },
+  "greenland_meltwater": {
+    "file": "greenland_meltwater.jpg",
+    "title": "Early Melt on the Greenland Ice Sheet (33354485670).jpg",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Early_Melt_on_the_Greenland_Ice_Sheet_%2833354485670%29.jpg/1920px-Early_Melt_on_the_Greenland_Ice_Sheet_%2833354485670%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "Wikimedia Commons / Polar Field Science",
+    "caption": "格陵兰冰盖表面极地融水河奔流实拍",
+    "width": 1280,
+    "height": 853
+  },
+  "himalaya_glacier": {
+    "file": "himalaya_glacier.jpg",
+    "title": "Baltoro glacier from air.jpg",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Baltoro_glacier_from_air.jpg/1920px-Baltoro_glacier_from_air.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "Wikimedia Commons (CC / Public Domain)",
+    "caption": "亚洲水塔 · 喜马拉雅高寒雪山与山谷冰川",
+    "width": 1280,
+    "height": 960
+  },
+  "coastal_megacity": {
+    "file": "coastal_megacity.jpg",
+    "title": "Shanghai skyline waterfront pudong 5166168 69 70.jpg",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Shanghai_skyline_waterfront_pudong_5166168_69_70.jpg/1920px-Shanghai_skyline_waterfront_pudong_5166168_69_70.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "Wikimedia Commons (CC BY-SA)",
+    "caption": "滨海大都市天际线 · 66米水位冲击对照尺",
+    "width": 1280,
+    "height": 960
+  },
+  "calving_glacier": {
+    "file": "calving_glacier.jpg",
+    "title": "Perito Moreno Glacier... calving! (5470487154).jpg",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Perito_Moreno_Glacier..._calving%21_%285470487154%29.jpg/1920px-Perito_Moreno_Glacier..._calving%21_%285470487154%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "Wikimedia Commons (CC / Public Domain)",
+    "caption": "巨型冰川前缘崩解坠入大海瞬间",
+    "width": 1280,
+    "height": 853
+  }
+}
